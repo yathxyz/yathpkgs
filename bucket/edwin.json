@@ -1,0 +1,30 @@
+{
+    "version": "0.0.0",
+    "description": "Edwin client and daemon",
+    "homepage": "https://github.com/yathxyz/edwin",
+    "license": "MIT",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/yathxyz/edwin/releases/download/v0.0.0/edwin-0.0.0-windows-x64.zip",
+            "hash": "0000000000000000000000000000000000000000000000000000000000000000"
+        }
+    },
+    "bin": ["edwin.exe", "edwind.cmd"],
+    "suggest": {
+        "Node.js 24 or newer (required by edwind)": ["nodejs"]
+    },
+    "checkver": {
+        "github": "https://github.com/yathxyz/edwin"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/yathxyz/edwin/releases/download/v$version/edwin-$version-windows-x64.zip",
+                "hash": {
+                    "url": "$url.sha256",
+                    "regex": "^([a-f0-9]{64})\\s*$"
+                }
+            }
+        }
+    }
+}
