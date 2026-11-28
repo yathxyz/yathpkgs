@@ -13,6 +13,14 @@ def require(condition, message):
 
 def check(path):
     manifest = json.loads(path.read_text(encoding="utf-8"))
+    is_edwin = path.name == "edwin.json"
+    if is_edwin:
+        require(manifest.get("depends") == "nodejs", "Edwin must depend on nodejs")
+        notes = manifest.get("notes")
+        require(
+            isinstance(notes, str) and notes.strip() and notes.splitlines() == [notes],
+            "Edwin must have a one-line runtime note",
+        )
     for field in ("version", "description"):
         require(isinstance(manifest[field], str) and manifest[field].strip(), f"invalid {field}")
     https_url(manifest["homepage"])
@@ -31,7 +39,7 @@ def check(path):
                 https_url(checkver[key])
 
     version = manifest["version"]
-    unreleased = path.name == "edwin.json" and version == "0.0.0"
+    unreleased = is_edwin and version == "0.0.0"
     blocks = list(download_blocks(manifest))
     require(blocks, "missing download URL and hash")
     for download, auto in blocks:

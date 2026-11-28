@@ -44,10 +44,8 @@ scoop install yath/edwin
 ```
 
 Edwin is Windows x64 only and cannot be installed until its first Windows
-release replaces the `0.0.0` placeholder. `edwind` requires Node.js 24 or newer
-on `PATH` (`node --version`); `edwin` itself does not. The manifest suggests
-`nodejs` rather than depending on it: Scoop dependencies do not express a
-minimum version, and a compatible Node.js from outside Scoop also works.
+release replaces the `0.0.0` placeholder. Scoop pulls in `nodejs` from the
+main bucket. `edwind.cmd` checks for Node.js 24 or newer on `PATH` at run time.
 
 The scheduled pin workflow also runs `python3 scripts/update_scoop.py`. For
 each manifest with `checkver.github`, it reads GitHub's latest release. A

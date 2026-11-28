@@ -10,9 +10,8 @@
         }
     },
     "bin": ["edwin.exe", "edwind.cmd"],
-    "suggest": {
-        "Node.js 24 or newer (required by edwind)": ["nodejs"]
-    },
+    "depends": "nodejs",
+    "notes": "edwind.cmd checks at run time that Node.js 24 or newer is on PATH.",
     "checkver": {
         "github": "https://github.com/yathxyz/edwin"
     },

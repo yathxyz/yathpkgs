@@ -16,6 +16,22 @@ API = "https://api.github.com/repos/yathxyz/edwin/releases/latest"
 ZIP = "https://github.com/yathxyz/edwin/releases/download/v0.10.0/edwin-0.10.0-windows-x64.zip"
 
 
+class ManifestTests(unittest.TestCase):
+    def test_edwin_rejects_suggest_only_node_or_a_multiline_note(self):
+        path = Path(self.enterContext(tempfile.TemporaryDirectory())) / "edwin.json"
+        manifest = json.loads((BUCKET / path.name).read_text(encoding="utf-8"))
+        suggested = manifest | {"suggest": {"Node.js": ["nodejs"]}}
+        del suggested["depends"]
+        for invalid, error in (
+            (suggested, "must depend on nodejs"),
+            (manifest | {"notes": "Daemon runtime\nRequires Node.js 24 or newer"}, "one-line runtime note"),
+        ):
+            with self.subTest(error=error):
+                path.write_text(json.dumps(invalid), encoding="utf-8")
+                with self.assertRaisesRegex(ValueError, error):
+                    check(path)
+
+
 class UpdateTests(unittest.TestCase):
     def setUp(self):
         self.path = Path(self.enterContext(tempfile.TemporaryDirectory())) / "edwin.json"
