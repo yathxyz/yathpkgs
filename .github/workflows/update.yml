@@ -27,15 +27,23 @@ jobs:
           extra_nix_config: |
             access-tokens = github.com=${{ github.token }}
       - name: Update
-        run: nix develop --command scripts/update --all | tee update.log
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          nix develop --command scripts/update --all | tee update.log
+          python3 scripts/update_scoop.py | tee -a update.log
+          if ! git diff --quiet -- bucket; then
+            nix flake check
+          fi
       - name: Commit
         run: |
-          if git diff --quiet flake.nix flake.lock; then
+          if git diff --quiet -- flake.nix flake.lock bucket; then
             echo "nothing to update"
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add flake.nix flake.lock
+          git add flake.nix flake.lock bucket
           git commit -m "Update pins" -m "$(grep '→' update.log | grep -v unchanged)"
           git push
