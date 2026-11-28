@@ -36,6 +36,8 @@ def update(name):
         stage = Path(directory)
         (stage / FLAKE.name).write_text(source[:pin.start("tag")] + new + source[pin.end("tag"):])
         shutil.copyfile(LOCK, stage / LOCK.name)
+        shutil.copytree(ROOT / "bucket", stage / "bucket")
+        shutil.copytree(ROOT / "scripts", stage / "scripts")
         ref = f"path:{stage}"
         subprocess.run(["nix", "flake", "lock", ref], check=True)
         subprocess.run(["nix", "flake", "check", ref], check=True)
