@@ -1,15 +1,18 @@
 {
-    "version": "0.0.0",
+    "version": "0.1.4",
     "description": "Edwin client and daemon",
     "homepage": "https://github.com/yathxyz/edwin",
     "license": "MIT",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/yathxyz/edwin/releases/download/v0.0.0/edwin-0.0.0-windows-x64.zip",
-            "hash": "0000000000000000000000000000000000000000000000000000000000000000"
+            "url": "https://github.com/yathxyz/edwin/releases/download/v0.1.4/edwin-0.1.4-windows-x64.zip",
+            "hash": "cffa89ad687fa631747b7093a701341dd88a7e32f17a35fc8482b488930da5c5"
         }
     },
-    "bin": ["edwin.exe", "edwind.cmd"],
+    "bin": [
+        "edwin.exe",
+        "edwind.cmd"
+    ],
     "depends": "nodejs",
     "notes": "edwind.cmd checks at run time that Node.js 24 or newer is on PATH.",
     "checkver": {
