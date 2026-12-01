@@ -2,8 +2,8 @@
   description = "Personal packages and NixOS modules pinned to upstream releases";
 
   inputs = {
-    edwin.url = "github:yathxyz/edwin/v0.5.2";
-    workbench.url = "github:yathxyz/workbench/v0.1.22";
+    edwin.url = "github:yathxyz/edwin/v0.5.3";
+    workbench.url = "github:yathxyz/workbench/v0.1.23";
     workbench.inputs.edwin.follows = "edwin";
     workbench.inputs.nixpkgs.follows = "nixpkgs";
     nixpkgs.follows = "edwin/nixpkgs";
