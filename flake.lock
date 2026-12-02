@@ -1,20 +1,41 @@
 {
   "nodes": {
+    "brain": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796217636,
+        "narHash": "sha256-au7KQGgeLkmg/cvePtVbAHXB7WGTq41rZ5AdX8+A+Bc=",
+        "owner": "yathxyz",
+        "repo": "brain",
+        "rev": "f2c6155dba0cef5554c673fe8dc33a1ac51def8f",
+        "type": "github"
+      },
+      "original": {
+        "owner": "yathxyz",
+        "ref": "v0.15.1",
+        "repo": "brain",
+        "type": "github"
+      }
+    },
     "edwin": {
       "inputs": {
         "nixpkgs": "nixpkgs"
       },
       "locked": {
-        "lastModified": 1796091395,
-        "narHash": "sha256-aV3a7DusqAaEemrIOJEmns1PibgNx1bKPRuW3fTkss8=",
+        "lastModified": 1796218474,
+        "narHash": "sha256-lwO2JX/d9O2vx+MCaQocXa+164FkX8wjlfIWpLR/YYk=",
         "owner": "yathxyz",
         "repo": "edwin",
-        "rev": "a40728f237540793afd47638b93782c1a90cf504",
+        "rev": "097eb432e3e6fabdfead47b91b88dae8bd0429b8",
         "type": "github"
       },
       "original": {
         "owner": "yathxyz",
-        "ref": "v0.5.4",
+        "ref": "v0.5.5",
         "repo": "edwin",
         "type": "github"
       }
@@ -37,6 +58,7 @@
     },
     "root": {
       "inputs": {
+        "brain": "brain",
         "edwin": "edwin",
         "nixpkgs": [
           "edwin",
@@ -55,16 +77,16 @@
         ]
       },
       "locked": {
-        "lastModified": 1796086069,
-        "narHash": "sha256-L26CQsmJiqlCfpCuBMr2MpIeJ4xos7DKI/EzVk4UMVw=",
+        "lastModified": 1796219162,
+        "narHash": "sha256-XqXqm0jX1XfddEytMw+1Z72XexJKvOvhBRtEhxA86E4=",
         "owner": "yathxyz",
         "repo": "workbench",
-        "rev": "1cc6475bd7051b3ed9cdde70053c819d381b8ffa",
+        "rev": "112171c830849b3950d49084a7d581d65bda42c0",
         "type": "github"
       },
       "original": {
         "owner": "yathxyz",
-        "ref": "v0.1.23",
+        "ref": "v0.1.24",
         "repo": "workbench",
         "type": "github"
       }

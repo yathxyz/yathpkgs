@@ -2,8 +2,10 @@
   description = "Personal packages and NixOS modules pinned to upstream releases";
 
   inputs = {
-    edwin.url = "github:yathxyz/edwin/v0.5.4";
-    workbench.url = "github:yathxyz/workbench/v0.1.23";
+    brain.url = "github:yathxyz/brain/v0.15.1";
+    brain.inputs.nixpkgs.follows = "nixpkgs";
+    edwin.url = "github:yathxyz/edwin/v0.5.5";
+    workbench.url = "github:yathxyz/workbench/v0.1.24";
     workbench.inputs.edwin.follows = "edwin";
     workbench.inputs.nixpkgs.follows = "nixpkgs";
     nixpkgs.follows = "edwin/nixpkgs";
@@ -12,6 +14,7 @@
   outputs =
     {
       self,
+      brain,
       edwin,
       workbench,
       nixpkgs,
@@ -24,11 +27,16 @@
     {
       packages.${system} =
         removeAttrs edwin.packages.${system} [ "default" ]
-        // removeAttrs workbench.packages.${system} [ "default" ];
+        // removeAttrs workbench.packages.${system} [ "default" ]
+        // {
+          brain = brain.packages.${system}.default;
+        };
 
       overlays.default = _final: prev: self.packages.${prev.stdenv.hostPlatform.system} or { };
 
       nixosModules = {
+        brain-server = brain.nixosModules.server;
+        brain-client = brain.nixosModules.client;
         inherit (edwin.nixosModules) edwin;
         inherit (workbench.nixosModules) workbench;
         # Edwin v0.1.2 exports its desktop module under both names.
@@ -36,6 +44,7 @@
       };
 
       checks.${system} = self.packages.${system} // {
+        brain-tests = brain.checks.${system}.tests;
         scoop = pkgs.lib.warnIf ((edwinManifest.version or null) == "0.0.0")
           "Scoop: Edwin 0.0.0 is reserved for the unreleased manifest."
           (pkgs.runCommand "scoop-bucket-check" { nativeBuildInputs = [ pkgs.python3 ]; } ''
