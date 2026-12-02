@@ -2,7 +2,7 @@
 
 Packages and NixOS modules for my own software, each pinned to a release.
 
-The package set is `x86_64-linux` only, like both upstream flakes. Use a named
+The package set is `x86_64-linux` only: Edwin, Workbench and brain. Use a named
 package, e.g. `nix build .#edwin`. There is no `default` package: upstream's
 two defaults already have the names `edwin` and `workbench`.
 
@@ -14,6 +14,8 @@ two defaults already have the names `edwin` and `workbench`.
 
 We use tagged upstream flake inputs so the packages and modules come from
 upstream without copying their build logic.
+brain gives the `brain` package, the modules `brain-server` and `brain-client`,
+and its tests as the check `brain-tests`.
 Workbench follows our Edwin pin, and both use the nixpkgs locked by Edwin.
 Nix records the resolved revisions and hashes and fetches the inputs directly,
 without building sources during evaluation.
@@ -25,6 +27,7 @@ shipped system module directly for `nixosModules.edwind`.
 
 ```sh
 nix develop -c scripts/update edwin
+nix develop -c scripts/update brain
 nix develop -c scripts/update --all
 ```
 
