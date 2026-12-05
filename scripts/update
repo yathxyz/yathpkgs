@@ -15,47 +15,75 @@ PIN = re.compile(
 )
 
 
-def update(name):
-    source = FLAKE.read_text()
-    pin = next(pin for pin in PIN.finditer(source) if pin["name"] == name)
-    old = pin["tag"]
+def newest(pin):
     tags = subprocess.check_output(
         ["git", "ls-remote", "--tags", "--refs", "--sort=-version:refname",
          f"https://github.com/{pin['repo']}", "refs/tags/v*"],
         text=True,
     ).splitlines()
     if not tags:
-        sys.exit(f"{name}: no v* tags found")
-    new = tags[0].split("\t", 1)[1].removeprefix("refs/tags/")
-    if old == new:
-        print(f"{name}: {old} → {new} (unchanged)", flush=True)
-        return
+        sys.exit(f"{pin['name']}: no v* tags found")
+    return tags[0].split("\t", 1)[1].removeprefix("refs/tags/")
 
+
+def update(names):
+    """Move NAMES to their newest tags together, after one check of the result."""
+    source = FLAKE.read_text()
+    moved = []
+    # Last pin first, so replacing a tag does not shift the pins still to do.
+    for pin in reversed([pin for pin in PIN.finditer(source) if pin["name"] in names]):
+        old, new = pin["tag"], newest(pin)
+        if old == new:
+            print(f"{pin['name']}: {old} → {new} (unchanged)", flush=True)
+            continue
+        source = source[:pin.start("tag")] + new + source[pin.end("tag"):]
+        moved.append(f"{pin['name']}: {old} → {new}")
+    if not moved:
+        return
     # Check the candidate before replacing either pin file.
     with TemporaryDirectory(prefix=".update-", dir=ROOT) as directory:
         stage = Path(directory)
-        (stage / FLAKE.name).write_text(source[:pin.start("tag")] + new + source[pin.end("tag"):])
+        (stage / FLAKE.name).write_text(source)
         shutil.copyfile(LOCK, stage / LOCK.name)
         shutil.copytree(ROOT / "bucket", stage / "bucket")
         shutil.copytree(ROOT / "scripts", stage / "scripts")
         ref = f"path:{stage}"
-        subprocess.run(["nix", "flake", "lock", ref], check=True)
-        subprocess.run(["nix", "flake", "check", ref], check=True)
+        try:
+            subprocess.run(["nix", "flake", "lock", ref], check=True)
+            subprocess.run(["nix", "flake", "check", ref], check=True)
+        except subprocess.CalledProcessError as error:
+            error.moved = moved
+            raise
         (stage / LOCK.name).replace(LOCK)
         (stage / FLAKE.name).replace(FLAKE)
-    print(f"{name}: {old} → {new}", flush=True)
+    for line in reversed(moved):
+        print(line, flush=True)
 
 
 def main(args):
     names = [pin["name"] for pin in PIN.finditer(FLAKE.read_text())]
     if args == ["--all"]:
-        selected = names
+        # One check for everything that moved. If it fails, take the pins one
+        # at a time, so a release that does not build holds back only itself.
+        try:
+            update(names)
+        except subprocess.CalledProcessError as error:
+            if len(error.moved) == 1:
+                raise
+            print(f"checking all pins together failed ({error}); trying each alone", flush=True)
+            failed = []
+            for name in names:
+                try:
+                    update([name])
+                except subprocess.CalledProcessError as error:
+                    print(f"{name}: not moved ({error})", flush=True)
+                    failed.append(name)
+            if failed:
+                sys.exit(f"update failed: {', '.join(failed)}")
     elif len(args) == 1 and args[0] in names:
-        selected = args
+        update(args)
     else:
         sys.exit(f"usage: scripts/update <{'|'.join(names)}> | --all")
-    for name in selected:
-        update(name)
 
 
 if __name__ == "__main__":
