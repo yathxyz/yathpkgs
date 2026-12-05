@@ -77,16 +77,16 @@
         ]
       },
       "locked": {
-        "lastModified": 1796219162,
-        "narHash": "sha256-XqXqm0jX1XfddEytMw+1Z72XexJKvOvhBRtEhxA86E4=",
+        "lastModified": 1796476249,
+        "narHash": "sha256-hLPzN7HuoQNGdKP+YDibSCUcEsPZL2dflhqFv3JfFRA=",
         "owner": "yathxyz",
         "repo": "workbench",
-        "rev": "112171c830849b3950d49084a7d581d65bda42c0",
+        "rev": "b99168a81e345d38d9600564759bc69df42f35ad",
         "type": "github"
       },
       "original": {
         "owner": "yathxyz",
-        "ref": "v0.1.24",
+        "ref": "v0.1.25",
         "repo": "workbench",
         "type": "github"
       }

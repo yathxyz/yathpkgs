@@ -5,7 +5,7 @@
     brain.url = "github:yathxyz/brain/v0.15.1";
     brain.inputs.nixpkgs.follows = "nixpkgs";
     edwin.url = "github:yathxyz/edwin/v0.6.2";
-    workbench.url = "github:yathxyz/workbench/v0.1.24";
+    workbench.url = "github:yathxyz/workbench/v0.1.25";
     workbench.inputs.edwin.follows = "edwin";
     workbench.inputs.nixpkgs.follows = "nixpkgs";
     nixpkgs.follows = "edwin/nixpkgs";
