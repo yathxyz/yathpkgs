@@ -26,16 +26,16 @@
         "nixpkgs": "nixpkgs"
       },
       "locked": {
-        "lastModified": 1796890278,
-        "narHash": "sha256-dRDPenqztFlofzG9xSn8lTeA/b4uG8/xiKvRXPPypms=",
+        "lastModified": 1796989794,
+        "narHash": "sha256-vPmYXgvYhqNhMGvtWR9FDS1hemdS6kP8n5vSDDe8Ufk=",
         "owner": "yathxyz",
         "repo": "edwin",
-        "rev": "b230969c6233cd63107cad44bdef56fead32e42b",
+        "rev": "6384fcb0d789d6bc68ab4bd52667253ff9a73976",
         "type": "github"
       },
       "original": {
         "owner": "yathxyz",
-        "ref": "v0.8.0",
+        "ref": "v0.9.0",
         "repo": "edwin",
         "type": "github"
       }
@@ -77,16 +77,16 @@
         ]
       },
       "locked": {
-        "lastModified": 1796896009,
-        "narHash": "sha256-ZHAcM7HR2XAhD34mxU+b4g8CUIEQHCwMDjHc2jR3o5s=",
+        "lastModified": 1796999543,
+        "narHash": "sha256-TTDFdxzHPkvmnPreYKRUtc8LDl+LqehjV8uNxCW6pBM=",
         "owner": "yathxyz",
         "repo": "workbench",
-        "rev": "3037236efcbfea0cb4b5289e1bff0cd0dfe35053",
+        "rev": "ad5a3d90244058b8455b9462d171a0ee6b84617f",
         "type": "github"
       },
       "original": {
         "owner": "yathxyz",
-        "ref": "v0.2.1",
+        "ref": "v0.2.2",
         "repo": "workbench",
         "type": "github"
       }
