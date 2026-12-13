@@ -1,12 +1,12 @@
 {
-    "version": "0.12.2",
+    "version": "0.13.0",
     "description": "Edwin client and daemon",
     "homepage": "https://github.com/yathxyz/edwin",
     "license": "MIT",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/yathxyz/edwin/releases/download/v0.12.2/edwin-0.12.2-windows-x64.zip",
-            "hash": "446afeb8f1095b0be0ff1cc7b63b1fde585e69efadd9a099309af7045be75882"
+            "url": "https://github.com/yathxyz/edwin/releases/download/v0.13.0/edwin-0.13.0-windows-x64.zip",
+            "hash": "082c3e6c8ffefb96f4f86069843f96ccf6d0443603abaa516c781f6a8bf76ec6"
         }
     },
     "bin": [
