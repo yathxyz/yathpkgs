@@ -4,8 +4,8 @@
   inputs = {
     brain.url = "github:yathxyz/brain/v0.19.1";
     brain.inputs.nixpkgs.follows = "nixpkgs";
-    edwin.url = "github:yathxyz/edwin/v0.20.0";
-    workbench.url = "github:yathxyz/workbench/v0.2.19";
+    edwin.url = "github:yathxyz/edwin/v0.21.0";
+    workbench.url = "github:yathxyz/workbench/v0.2.20";
     workbench.inputs.edwin.follows = "edwin";
     workbench.inputs.nixpkgs.follows = "nixpkgs";
     nixpkgs.follows = "edwin/nixpkgs";
