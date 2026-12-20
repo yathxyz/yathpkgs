@@ -30,6 +30,7 @@
         // removeAttrs workbench.packages.${system} [ "default" ]
         // {
           brain = brain.packages.${system}.default;
+          inherit (brain.packages.${system}) brain-anki-publish;
         };
 
       overlays.default = _final: prev: self.packages.${prev.stdenv.hostPlatform.system} or { };
