@@ -2,7 +2,7 @@
   description = "Personal packages and NixOS modules pinned to upstream releases";
 
   inputs = {
-    brain.url = "github:yathxyz/brain/v0.23.0";
+    brain.url = "github:yathxyz/brain/v0.24.0";
     brain.inputs.nixpkgs.follows = "nixpkgs";
     edwin.url = "github:yathxyz/edwin/v0.26.1";
     workbench.url = "github:yathxyz/workbench/v0.2.27";
