@@ -42,21 +42,17 @@ jobs:
           # A release that does not build fails the job at the end, after the
           # pins that did build are committed.
           nix develop --command scripts/update --all | tee update.log || echo "failed=true" >> "$GITHUB_OUTPUT"
-          python3 scripts/update_scoop.py | tee -a update.log
-          if ! git diff --quiet -- bucket; then
-            nix flake check
-          fi
       - name: Commit
         id: commit
         run: |
-          if git diff --quiet -- flake.nix flake.lock bucket; then
+          if git diff --quiet -- flake.nix flake.lock; then
             echo "nothing to update"
             exit 0
           fi
           echo "changed=true" >> "$GITHUB_OUTPUT"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add flake.nix flake.lock bucket
+          git add flake.nix flake.lock
           git commit -m "Update pins" -m "$(grep '→' update.log | grep -v unchanged)"
           git push
       # Only a run that moved a pin has anything new to keep. One cache at a

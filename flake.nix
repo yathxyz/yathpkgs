@@ -22,7 +22,6 @@
     let
       system = "x86_64-linux";
       pkgs = nixpkgs.legacyPackages.${system};
-      edwinManifest = builtins.fromJSON (builtins.readFile ./bucket/edwin.json);
     in
     {
       packages.${system} =
@@ -46,13 +45,6 @@
 
       checks.${system} = self.packages.${system} // {
         brain-tests = brain.checks.${system}.tests;
-        scoop = pkgs.lib.warnIf ((edwinManifest.version or null) == "0.0.0")
-          "Scoop: Edwin 0.0.0 is reserved for the unreleased manifest."
-          (pkgs.runCommand "scoop-bucket-check" { nativeBuildInputs = [ pkgs.python3 ]; } ''
-            python3 -B ${./scripts}/check_scoop.py ${./bucket}
-            SCOOP_BUCKET=${./bucket} python3 -B -m unittest discover -s ${./scripts} -p test_scoop.py
-            touch "$out"
-          '');
       };
       formatter.${system} = pkgs.nixfmt;
       devShells.${system}.default = pkgs.mkShell {
