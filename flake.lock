@@ -72,6 +72,22 @@
         "type": "github"
       }
     },
+    "nixpkgs_3": {
+      "locked": {
+        "lastModified": 1797493581,
+        "narHash": "sha256-HMxPvn+E8xe2pPmMSAfY5wTMsLiTMo8adcwFCTZ0T9A=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "1e69be93f90631933f1b6cb823bc985c152d2575",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixos-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
         "brain": "brain",
@@ -80,8 +96,33 @@
           "edwin",
           "nixpkgs"
         ],
+        "router-portfw": "router-portfw",
         "second-brain": "second-brain",
-        "workbench": "workbench"
+        "stream-guard": "stream-guard",
+        "voice-dictate": "voice-dictate",
+        "workbench": "workbench",
+        "yath-remote-mcp": "yath-remote-mcp"
+      }
+    },
+    "router-portfw": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798579281,
+        "narHash": "sha256-cTJ/ZTDnLfmKmgB6z0ixq7TQYuY1PDcFh1pasmAsY4Y=",
+        "ref": "refs/tags/v0.1.0",
+        "rev": "5346e2356c3f16df8bf7d65a1f03fc48332b15cd",
+        "revCount": 2,
+        "type": "git",
+        "url": "ssh://git@github.com/yathxyz/router-portfw"
+      },
+      "original": {
+        "ref": "refs/tags/v0.1.0",
+        "type": "git",
+        "url": "ssh://git@github.com/yathxyz/router-portfw"
       }
     },
     "second-brain": {
@@ -101,6 +142,46 @@
         "ref": "refs/tags/v0.1.0",
         "type": "git",
         "url": "ssh://git@github.com/yathxyz/second-brain"
+      }
+    },
+    "stream-guard": {
+      "inputs": {
+        "nixpkgs": "nixpkgs_3"
+      },
+      "locked": {
+        "lastModified": 1798579281,
+        "narHash": "sha256-16DwMArjxYnJLQXsdF0Kg6DaaS4mkU1IMUEqlPeKqXA=",
+        "ref": "refs/tags/v0.1.0",
+        "rev": "5c858342905fe4e785b90e56ac94d3f0b5ee7b73",
+        "revCount": 3,
+        "type": "git",
+        "url": "ssh://git@github.com/yathxyz/stream-guard"
+      },
+      "original": {
+        "ref": "refs/tags/v0.1.0",
+        "type": "git",
+        "url": "ssh://git@github.com/yathxyz/stream-guard"
+      }
+    },
+    "voice-dictate": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798579281,
+        "narHash": "sha256-kuKoY/pce4VjYWj5tWn2PXchDHPbM/6WotV4CvRvd2M=",
+        "ref": "refs/tags/v0.1.0",
+        "rev": "c5630a5a3320e51eea27e6d8fc112a5ac568131b",
+        "revCount": 13,
+        "type": "git",
+        "url": "ssh://git@github.com/yathxyz/voice-dictate"
+      },
+      "original": {
+        "ref": "refs/tags/v0.1.0",
+        "type": "git",
+        "url": "ssh://git@github.com/yathxyz/voice-dictate"
       }
     },
     "workbench": {
@@ -125,6 +206,27 @@
         "ref": "v0.2.51",
         "repo": "workbench",
         "type": "github"
+      }
+    },
+    "yath-remote-mcp": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798579281,
+        "narHash": "sha256-H50jfgj/NifUEG9PTBfC+zEukXNy2uYBVYTqIizlTgA=",
+        "ref": "refs/tags/v0.1.0",
+        "rev": "c9c2bfbefbb8ae66c44f0a85c95c089f1b8742a1",
+        "revCount": 16,
+        "type": "git",
+        "url": "ssh://git@github.com/yathxyz/yath-remote-mcp"
+      },
+      "original": {
+        "ref": "refs/tags/v0.1.0",
+        "type": "git",
+        "url": "ssh://git@github.com/yathxyz/yath-remote-mcp"
       }
     }
   },
