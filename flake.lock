@@ -56,6 +56,22 @@
         "type": "github"
       }
     },
+    "nixpkgs_2": {
+      "locked": {
+        "lastModified": 1797460341,
+        "narHash": "sha256-NxW4dvb9hbBje56jymYsBWiG0ychvcbDJknuLDnO7zE=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixos-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
         "brain": "brain",
@@ -64,7 +80,27 @@
           "edwin",
           "nixpkgs"
         ],
+        "second-brain": "second-brain",
         "workbench": "workbench"
+      }
+    },
+    "second-brain": {
+      "inputs": {
+        "nixpkgs": "nixpkgs_2"
+      },
+      "locked": {
+        "lastModified": 1798577527,
+        "narHash": "sha256-7o0mKanZ+DuftIpQFXSOX6ZmQLRtWDTuOK+Gf//sM44=",
+        "ref": "refs/tags/v0.1.0",
+        "rev": "f35bd7b11a89782cc5bf125dfc384f1a0cdc0318",
+        "revCount": 60,
+        "type": "git",
+        "url": "ssh://git@github.com/yathxyz/second-brain"
+      },
+      "original": {
+        "ref": "refs/tags/v0.1.0",
+        "type": "git",
+        "url": "ssh://git@github.com/yathxyz/second-brain"
       }
     },
     "workbench": {

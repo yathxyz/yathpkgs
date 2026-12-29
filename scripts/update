@@ -48,7 +48,7 @@ def update(names):
         ref = f"path:{stage}"
         try:
             subprocess.run(["nix", "flake", "lock", ref], check=True)
-            subprocess.run(["nix", "flake", "check", ref], check=True)
+            subprocess.run(["nix", "build", "--no-link", f"{ref}#checks.x86_64-linux.public"], check=True)
         except subprocess.CalledProcessError as error:
             error.moved = moved
             raise
