@@ -45,6 +45,7 @@ def update(names):
         stage = Path(directory)
         (stage / FLAKE.name).write_text(source)
         shutil.copyfile(LOCK, stage / LOCK.name)
+        shutil.copytree(ROOT / "pkgs", stage / "pkgs")
         ref = f"path:{stage}"
         try:
             subprocess.run(["nix", "flake", "lock", ref], check=True)
